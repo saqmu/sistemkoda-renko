@@ -1,0 +1,159 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: "Chakra Petch", sans-serif;
+    --font-mono: "JetBrains Mono", monospace;
+    --hud-accent: #00f5d4;
+    --hud-accent-rgb: 0, 245, 212;
+    --hud-cyan: #00f5d4;
+    --hud-cyan-soft: rgba(0, 245, 212, 0.25);
+    --hud-ice: #8be9fd;
+    --hud-amber: #ff8c00;
+    --hud-amber-dark: #2a0900;
+  }
+
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    background-color: #000000;
+    font-family: var(--font-display);
+    overflow: hidden;
+  }
+}
+
+.font-hud {
+  font-family: var(--font-display);
+}
+
+.font-terminal {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.cyber-scroll::-webkit-scrollbar {
+  width: 4px;
+}
+
+.cyber-scroll::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.5);
+}
+
+.cyber-scroll::-webkit-scrollbar-thumb {
+  background: rgba(var(--hud-accent-rgb), 0.5);
+}
+
+/* Reference 1: + Crosshair background grid (used ONLY on boot/HUD backdrop, never over live camera face) */
+.ref-plus-grid {
+  background-image: radial-gradient(circle, rgba(0, 245, 212, 0.22) 1px, transparent 1px),
+    linear-gradient(to right, rgba(0, 245, 212, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 245, 212, 0.08) 1px, transparent 1px);
+  background-size: 48px 48px, 48px 48px, 48px 48px;
+}
+
+/* Futuristic Boot Glitch Keyframes (compositor-safe transform/opacity/clip-path) */
+@keyframes hudGlitchShift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 1;
+  }
+  12% {
+    transform: translate3d(-6px, 1px, 0) skewX(-2deg);
+    opacity: 0.88;
+  }
+  14% {
+    transform: translate3d(5px, -1px, 0) skewX(2deg);
+    opacity: 0.96;
+  }
+  28% {
+    transform: translate3d(0, 0, 0);
+    opacity: 1;
+  }
+  44% {
+    transform: translate3d(8px, 0, 0) scaleX(1.01);
+    opacity: 0.78;
+  }
+  46% {
+    transform: translate3d(-4px, 0, 0);
+    opacity: 1;
+  }
+  72% {
+    transform: translate3d(-3px, 2px, 0);
+    opacity: 0.9;
+  }
+  75% {
+    transform: translate3d(0, 0, 0);
+    opacity: 1;
+  }
+}
+
+@keyframes holoSweep {
+  0% {
+    transform: translate3d(0, -110%, 0);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.85;
+  }
+  85% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate3d(0, 110%, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes rgbGhostLeft {
+  0%,
+  100% {
+    transform: translate3d(-3px, 0, 0);
+    opacity: 0.55;
+  }
+  50% {
+    transform: translate3d(-8px, 1px, 0);
+    opacity: 0.85;
+  }
+}
+
+@keyframes rgbGhostRight {
+  0%,
+  100% {
+    transform: translate3d(3px, 0, 0);
+    opacity: 0.55;
+  }
+  50% {
+    transform: translate3d(8px, -1px, 0);
+    opacity: 0.85;
+  }
+}
+
+.animate-hud-glitch {
+  animation: hudGlitchShift 0.55s steps(2, end) infinite;
+}
+
+.animate-holo-sweep {
+  animation: holoSweep 2.1s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.animate-rgb-left {
+  animation: rgbGhostLeft 0.18s steps(2, end) infinite;
+}
+
+.animate-rgb-right {
+  animation: rgbGhostRight 0.18s steps(2, end) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-hud-glitch,
+  .animate-holo-sweep,
+  .animate-rgb-left,
+  .animate-rgb-right {
+    animation: none !important;
+  }
+}

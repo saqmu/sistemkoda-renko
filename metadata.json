@@ -1,0 +1,6 @@
+{
+  "name": "INVASION SIM // Cyber Glove HUD",
+  "description": "Realistic cyberpunk holographic HUD system controlled by real-time webcam hand tracking and cybernetic gloves.",
+  "requestFramePermissions": ["camera", "microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
